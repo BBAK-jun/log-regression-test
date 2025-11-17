@@ -1,0 +1,119 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Analytics Logging System > Edge Cases and Error Handling > should handle empty and null scenarios gracefully > empty-state-responses 1`] = `
+{
+  "emptyLogs": {
+    "limit": 10,
+    "logs": [],
+    "offset": 0,
+    "total": 0,
+  },
+  "emptyViews": [],
+}
+`;
+
+exports[`Analytics Logging System > Edge Cases and Error Handling > should handle special characters in paths > special-character-paths 1`] = `
+[
+  "/path with spaces",
+  "/path-with-한글",
+  "/path?query=param&other=value",
+  "/path/with/deep/nesting",
+  "/path#hash-fragment",
+]
+`;
+
+exports[`Analytics Logging System > Log Structure Regression Tests > should maintain consistent API response structure > api-response-structure 1`] = `
+{
+  "logs": {
+    "hasLimit": true,
+    "hasLogs": true,
+    "hasOffset": true,
+    "hasTotal": true,
+    "logEntryKeys": [
+      "path",
+      "sessionId",
+      "timestamp",
+      "userAgent",
+    ],
+  },
+  "views": {
+    "hasViews": true,
+    "viewEntryKeys": [
+      "count",
+      "path",
+    ],
+  },
+}
+`;
+
+exports[`Analytics Logging System > Log Structure Regression Tests > should maintain consistent log structure > log-entry-structure 1`] = `
+{
+  "hasValidSessionId": true,
+  "hasValidTimestamp": true,
+  "path": "string",
+  "sessionId": "string",
+  "timestamp": "string",
+  "userAgent": "string",
+}
+`;
+
+exports[`Analytics Logging System > Page View Tracking > should track multiple page views > multiple-page-view-logs 1`] = `
+[
+  {
+    "path": "/",
+    "sessionId": "session_NORMALIZED",
+    "userAgent": "Mozilla/5.0 (darwin) AppleWebKit/537.36 (KHTML, like Gecko) jsdom/27.2.0",
+  },
+  {
+    "path": "/about",
+    "sessionId": "session_NORMALIZED",
+    "userAgent": "Mozilla/5.0 (darwin) AppleWebKit/537.36 (KHTML, like Gecko) jsdom/27.2.0",
+  },
+  {
+    "path": "/contact",
+    "sessionId": "session_NORMALIZED",
+    "userAgent": "Mozilla/5.0 (darwin) AppleWebKit/537.36 (KHTML, like Gecko) jsdom/27.2.0",
+  },
+  {
+    "path": "/dashboard",
+    "sessionId": "session_NORMALIZED",
+    "userAgent": "Mozilla/5.0 (darwin) AppleWebKit/537.36 (KHTML, like Gecko) jsdom/27.2.0",
+  },
+  {
+    "path": "/about",
+    "sessionId": "session_NORMALIZED",
+    "userAgent": "Mozilla/5.0 (darwin) AppleWebKit/537.36 (KHTML, like Gecko) jsdom/27.2.0",
+  },
+]
+`;
+
+exports[`Analytics Logging System > Page View Tracking > should track page view counts correctly > page-view-counts 1`] = `
+[
+  {
+    "count": 3,
+    "path": "/",
+  },
+  {
+    "count": 2,
+    "path": "/about",
+  },
+  {
+    "count": 1,
+    "path": "/contact",
+  },
+  {
+    "count": 4,
+    "path": "/dashboard",
+  },
+]
+`;
+
+exports[`Analytics Logging System > Page View Tracking > should track single page view > single-page-view-logs 1`] = `
+[
+  {
+    "path": "/",
+    "sessionId": "session_NORMALIZED",
+    "userAgent": "Mozilla/5.0 (darwin) AppleWebKit/537.36 (KHTML, like Gecko) jsdom/27.2.0",
+  },
+]
+`;

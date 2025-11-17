@@ -1,0 +1,20 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Integration Tests - Page View Tracking > should handle empty log state gracefully > integration-empty-state 1`] = `
+{
+  "hasValidStructure": true,
+  "logsLength": 0,
+  "total": 0,
+}
+`;
+
+exports[`Integration Tests - Page View Tracking > should track basic page view > integration-basic-tracking 1`] = `
+[
+  {
+    "hasSessionId": true,
+    "hasTimestamp": true,
+    "hasUserAgent": true,
+    "path": "/",
+  },
+]
+`;

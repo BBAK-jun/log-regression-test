@@ -1,0 +1,219 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`HTTP Payload & Response Snapshot Tests > Complete HTTP Flow Snapshots > should capture complete user session HTTP flow > complete-user-session-http-flow 1`] = `
+{
+  "requestFlow": [
+    {
+      "hasRequestBody": true,
+      "method": "POST",
+      "requestBodyType": "object",
+      "responseBodyKeys": [
+        "count",
+        "path",
+        "success",
+        "timestamp",
+      ],
+      "responseStatus": 200,
+      "url": "/api/track/view",
+    },
+    {
+      "hasRequestBody": true,
+      "method": "POST",
+      "requestBodyType": "object",
+      "responseBodyKeys": [
+        "count",
+        "path",
+        "success",
+        "timestamp",
+      ],
+      "responseStatus": 200,
+      "url": "/api/track/view",
+    },
+    {
+      "hasRequestBody": true,
+      "method": "POST",
+      "requestBodyType": "object",
+      "responseBodyKeys": [
+        "count",
+        "path",
+        "success",
+        "timestamp",
+      ],
+      "responseStatus": 200,
+      "url": "/api/track/view",
+    },
+    {
+      "hasRequestBody": false,
+      "method": "GET",
+      "requestBodyType": null,
+      "responseBodyKeys": [
+        "views",
+      ],
+      "responseStatus": 200,
+      "url": "/api/track/views",
+    },
+    {
+      "hasRequestBody": false,
+      "method": "GET",
+      "requestBodyType": null,
+      "responseBodyKeys": [
+        "limit",
+        "logs",
+        "offset",
+        "total",
+      ],
+      "responseStatus": 200,
+      "url": "/api/logs/views?limit=10&offset=0",
+    },
+  ],
+  "totalRequests": 5,
+}
+`;
+
+exports[`HTTP Payload & Response Snapshot Tests > DELETE API HTTP Snapshots > should capture DELETE /api/logs/reset HTTP payload and response > delete-logs-reset-http-capture 1`] = `
+{
+  "headers": {
+    "accept": undefined,
+  },
+  "method": "DELETE",
+  "requestBody": null,
+  "responseBody": {
+    "message": "All logs and counts have been reset",
+    "success": true,
+  },
+  "responseStatus": 200,
+  "url": "/api/logs/reset",
+}
+`;
+
+exports[`HTTP Payload & Response Snapshot Tests > GET API HTTP Snapshots > should capture GET /api/logs/views HTTP payload and response > get-logs-views-http-capture 1`] = `
+{
+  "headers": {
+    "accept": undefined,
+  },
+  "method": "GET",
+  "requestBody": null,
+  "responseBody": {
+    "limit": 5,
+    "logs": [
+      {
+        "path": "/test-log-1",
+        "sessionId": "session_NORMALIZED",
+        "timestamp": "NORMALIZED_TIMESTAMP",
+        "userAgent": "NORMALIZED_USER_AGENT",
+      },
+      {
+        "path": "/test-log-2",
+        "sessionId": "session_NORMALIZED",
+        "timestamp": "NORMALIZED_TIMESTAMP",
+        "userAgent": "NORMALIZED_USER_AGENT",
+      },
+    ],
+    "offset": 0,
+    "total": 2,
+  },
+  "responseStatus": 200,
+  "url": "/api/logs/views?limit=5&offset=0",
+}
+`;
+
+exports[`HTTP Payload & Response Snapshot Tests > GET API HTTP Snapshots > should capture GET /api/track/views HTTP payload and response > get-track-views-http-capture 1`] = `
+{
+  "headers": {
+    "accept": undefined,
+  },
+  "method": "GET",
+  "requestBody": null,
+  "responseBody": {
+    "views": [
+      {
+        "count": 2,
+        "path": "/page1",
+      },
+      {
+        "count": 1,
+        "path": "/page2",
+      },
+    ],
+  },
+  "responseStatus": 200,
+  "url": "/api/track/views",
+}
+`;
+
+exports[`HTTP Payload & Response Snapshot Tests > POST /api/track/view HTTP Snapshots > should capture POST request payload and response > post-track-view-http-capture 1`] = `
+{
+  "headers": {
+    "accept": undefined,
+    "content-type": "application/json",
+    "user-agent": undefined,
+  },
+  "method": "POST",
+  "requestBody": {
+    "path": "/test-page",
+    "sessionId": "session_NORMALIZED",
+    "userAgent": "NORMALIZED_USER_AGENT",
+  },
+  "responseBody": {
+    "count": 1,
+    "path": "/test-page",
+    "success": true,
+    "timestamp": "NORMALIZED_TIMESTAMP",
+  },
+  "responseStatus": 200,
+  "url": "/api/track/view",
+}
+`;
+
+exports[`HTTP Payload & Response Snapshot Tests > POST /api/track/view HTTP Snapshots > should capture multiple POST requests with different paths > multiple-post-track-view-http-captures 1`] = `
+[
+  {
+    "method": "POST",
+    "requestBody": {
+      "path": "/home",
+      "sessionId": "session_NORMALIZED",
+      "userAgent": "NORMALIZED_USER_AGENT",
+    },
+    "responseBody": {
+      "count": 1,
+      "path": "/home",
+      "success": true,
+      "timestamp": "NORMALIZED_TIMESTAMP",
+    },
+    "responseStatus": 200,
+    "url": "/api/track/view",
+  },
+  {
+    "method": "POST",
+    "requestBody": {
+      "path": "/about",
+      "sessionId": "session_NORMALIZED",
+      "userAgent": "NORMALIZED_USER_AGENT",
+    },
+    "responseBody": {
+      "count": 1,
+      "path": "/about",
+      "success": true,
+      "timestamp": "NORMALIZED_TIMESTAMP",
+    },
+    "responseStatus": 200,
+    "url": "/api/track/view",
+  },
+  {
+    "method": "POST",
+    "requestBody": {
+      "path": "/contact",
+      "sessionId": "session_NORMALIZED",
+      "userAgent": "NORMALIZED_USER_AGENT",
+    },
+    "responseBody": {
+      "count": 1,
+      "path": "/contact",
+      "success": true,
+      "timestamp": "NORMALIZED_TIMESTAMP",
+    },
+    "responseStatus": 200,
+    "url": "/api/track/view",
+  },
+]
+`;
